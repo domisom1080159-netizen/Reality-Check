@@ -50,14 +50,26 @@ def extract_claims(llm: Groq, article: str) -> list[str]:
     except Exception:
         raise ValueError("模型未回傳有效的主張 JSON，請稍後重試。")
 
+
 def search_evidence(tavily: TavilyClient, claim: str) -> list[dict[str, Any]]:
     result = tavily.search(
         query=claim,
-        search_depth="advanced",
-        max_results=5,
-        include_answer=False,
+        search_depth="basic",
+        max_results=3,
+        include_answer=False
     )
-    return result.get("results", [])
+
+    evidence = []
+
+    for item in result.get("results", []):
+        evidence.append({
+            "title": item.get("title") or "",
+            "url": item.get("url") or "",
+            "content": (item.get("content") or "")[:500]
+        })
+
+    return evidence
+    
 
 def verify_claim(llm: Groq, claim: str, sources: list[dict[str, Any]]) -> dict:
     evidence = []
