@@ -144,4 +144,7 @@ with gr.Blocks(title="Reality Check｜AI 資訊可信度分析助手", theme=gr.
     gr.Markdown("### 判斷標籤說明\n- **Supported**：目前找到的證據支持主張。\n- **Refuted**：目前找到的證據反駁主張。\n- **Mixed**：證據互相矛盾或只有部分成立。\n- **Insufficient Evidence**：目前證據不足，無法可靠判斷。")
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 7860))
+    )
