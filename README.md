@@ -23,8 +23,6 @@ python app.py
 ```
 
 ## 安全提醒
-- 不要將 API Key 寫死在程式碼或上傳到 GitHub。
-- 部署時請使用平台提供的 Secrets / Environment Variables。
 - 搜尋摘要可能不完整；系統結果是初步分析，必須人工開啟來源核對。
 
 ## 技術
